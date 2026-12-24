@@ -131,7 +131,9 @@ function newTask(id) {
   open(f);
 }
 
-const box = (t, v) => v ? h('div', { cls: 'box' }, h('h4', {}, t), h('p', { cls: 'text' }, v)) : '';
+// 글 속의 https 주소만 누를 수 있는 링크로 바꿉니다
+const linked = v => v.split(/(https:\/\/[^\s<>"']+)/).map((s, i) => i % 2 ? h('a', { href: s, target: '_blank', rel: 'noopener noreferrer' }, s.replace(/^https:\/\/(www\.)?/, '')) : s);
+const box = (t, v) => v ? h('div', { cls: 'box' }, h('h4', {}, t), h('p', { cls: 'text' }, linked(v))) : '';
 
 function openTask(id) {
   const t = taskOf(id), rs = data.reports.filter(r => r['업무ID'] === id).reverse();
