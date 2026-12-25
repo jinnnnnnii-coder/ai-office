@@ -31,7 +31,7 @@ async function api(body) {
   return r;
 }
 
-function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); }
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), m.length > 20 ? 6000 : 2600); }
 function logout() { key = ''; data = null; store.del('office-key'); $('#sheet').close(); render(); }
 
 async function refresh(quiet) {
@@ -127,7 +127,7 @@ function newTask(id) {
   const err = h('p', { cls: 'err' }), ok = h('button', { cls: 'main wide', style: 'margin-top:16px', type: 'submit' }, '지시하기');
   const nonce = Array.from(crypto.getRandomValues(new Uint8Array(6)), n => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('');
   const f = h('form', {}, h('h3', {}, '업무 지시'), h('label', {}, '누구에게', sel), h('label', {}, '제목', title), h('label', {}, '내용', body), h('label', {}, '마감일 (선택)', due), err, ok);
-  f.addEventListener('submit', e => { e.preventDefault(); send({ action: 'createTask', nonce, staffId: sel.value, title: title.value, body: body.value, due: due.value }, [ok], err, '업무를 지시했어요'); });
+  f.addEventListener('submit', e => { e.preventDefault(); send({ action: 'createTask', nonce, staffId: sel.value, title: title.value, body: body.value, due: due.value }, [ok], err, `전달했어요. ${staffOf(sel.value)['사용앱']}에서 "내 업무 확인해줘"라고 말하면 시작해요`); });
   open(f);
 }
 
